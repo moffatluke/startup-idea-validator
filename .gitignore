@@ -1,0 +1,31 @@
+# Project docs (local only)
+CLAUDE.md
+DESIGN.md
+
+# Environment
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+env/
+
+# Django
+db.sqlite3
+*.sqlite3
+/static/
+/media/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

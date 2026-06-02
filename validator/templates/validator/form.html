@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Startup Idea Validator</title>
+</head>
+<body>
+    <h1>Validate Your Startup Idea</h1>
+
+    <form method="post"> <!-- sends from to server -->
+        {% csrf_token %} <!-- protects against corss-site attacks-->
+        {{ form.as_p }} <!-- renders 4 fields automatically-->
+        <button type="submit">Analyze</button>
+    </form>
+</body>
+</html>

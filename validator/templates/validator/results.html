@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results — {{ idea_name }}</title>
+</head>
+<body>
+
+    <header>
+        <h1>Startup Idea Validator</h1>
+    </header>
+
+    <main>
+        <h2>Analysis: {{ idea_name }}</h2>
+
+        <div class="results-grid">
+            {% for label, content in sections.items %}
+            <div class="card">
+                <h3>{{ label }}</h3>
+                <p>{{ content }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="actions">
+            <!-- save button — will be wired up in Hour 6 -->
+            <form method="post" action="{% url 'save' %}">
+                {% csrf_token %}
+                <input type="hidden" name="idea_name" value="{{ idea_name }}">
+                <input type="hidden" name="analysis" value="{{ raw_analysis }}">
+                <button type="submit">Save Analysis</button>
+            </form>
+
+            <a href="{% url 'form' %}">Analyze Another Idea</a>
+        </div>
+    </main>
+
+</body>
+</html>
