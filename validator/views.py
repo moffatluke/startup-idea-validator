@@ -20,11 +20,11 @@ def form_view(request):
             # parse the response into sections
             sections = parse_response(analysis)
 
-        return render(request, 'validator/results.html', {
-            'idea_name': idea_name,
-            'sections': sections,
-            'raw_analysis': analysis,  # add this line
-        })          
+            return render(request, 'validator/results.html', {
+                'idea_name': idea_name,
+                'sections': sections,
+                'raw_analysis': analysis,
+            })
     else:
         form = IdeaForm()  # blank form for GET
 

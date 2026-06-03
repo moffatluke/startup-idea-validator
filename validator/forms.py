@@ -11,7 +11,7 @@ class IdeaForm(forms.Form):
         min_length = 20,
         max_length = 1000,
         label = "Description",
-        widget = forms.Textarea
+        widget = forms.Textarea(attrs={'rows': 3})  # compact for modal
     )
 
     target_market = forms.CharField(
@@ -23,7 +23,7 @@ class IdeaForm(forms.Form):
         min_length = 10,
         max_length = 500,
         label = "Problem Being Solved",
-        widget = forms.Textarea # handels html rendering
+        widget = forms.Textarea(attrs={'rows': 3})  # compact for modal
     )
 
     # called automatically by Django after field validation — rejects gibberish
