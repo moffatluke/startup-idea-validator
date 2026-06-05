@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>{{ analysis.idea_name }} — Past Analysis</title>
+    <link rel="stylesheet" href="{% static 'validator/styles/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>Startup Idea Validator</h1>
+    </header>
+
+    <main>
+        <h2>Analysis: {{ analysis.idea_name }}</h2>
+        <p class="detail-meta">Saved {{ analysis.created_at|date:"M j, Y · g:i A" }}</p>
+
+        <div class="results-grid">
+            {% for label, content in sections.items %}
+            <div class="card">
+                <h3>{{ label }}</h3>
+                <p>{{ content }}</p>
+            </div>
+            {% empty %}
+            <div class="card">
+                <h3>Saved Response</h3>
+                <p>{{ analysis.ai_response }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="actions">
+            <a href="{% url 'history' %}">← Back to Past Analyses</a>
+            <a href="{% url 'form' %}">Analyze Another Idea</a>
+        </div>
+    </main>
+
+</body>
+</html>

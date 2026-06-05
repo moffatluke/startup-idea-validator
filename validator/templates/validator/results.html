@@ -28,11 +28,15 @@
             <form method="post" action="{% url 'save' %}">
                 {% csrf_token %}
                 <input type="hidden" name="idea_name" value="{{ idea_name }}">
-                <input type="hidden" name="analysis" value="{{ raw_analysis }}">
+                <input type="hidden" name="description" value="{{ description }}">
+                <input type="hidden" name="target_market" value="{{ target_market }}">
+                <input type="hidden" name="problem" value="{{ problem }}">
+                <input type="hidden" name="ai_response" value="{{ raw_analysis }}">
                 <button type="submit">Save Analysis</button>
             </form>
 
             <a href="{% url 'form' %}">Analyze Another Idea</a>
+            <a href="{% url 'history' %}">Past Analyses</a>
         </div>
     </main>
 

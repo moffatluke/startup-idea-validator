@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Past Analyses — Startup Idea Validator</title>
+    <link rel="stylesheet" href="{% static 'validator/styles/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>Startup Idea Validator</h1>
+    </header>
+
+    <main>
+        <h2>Past Analyses</h2>
+
+        {% if analyses %}
+        <ul class="history-list">
+            {% for analysis in analyses %}
+            <li class="history-item">
+                <a href="{% url 'history_detail' analysis.pk %}" class="history-link">
+                    <span class="history-name">{{ analysis.idea_name }}</span>
+                    <span class="history-meta">{{ analysis.created_at|date:"M j, Y · g:i A" }}</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-state">No analyses saved yet. <a href="{% url 'form' %}">Validate your first idea →</a></p>
+        {% endif %}
+
+        <div class="actions">
+            <a href="{% url 'form' %}">← Analyze Another Idea</a>
+        </div>
+    </main>
+
+</body>
+</html>

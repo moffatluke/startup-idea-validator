@@ -27,6 +27,10 @@
             <div class="modal-body">
                 <h2>Tell us about your idea</h2>
 
+                {% if api_error %}
+                <p class="api-error">{{ api_error }}</p>
+                {% endif %}
+
                 <form method="post">
                     {% csrf_token %}
                     {{ form.as_p }}
@@ -45,8 +49,7 @@
                 GitHub
             </a>
             <a href="https://build.nvidia.com/models" target="_blank" rel="noopener">Powered by NVIDIA AI</a>
-            <!-- history link — enabled in Hour 7 -->
-            {# <a href="{% url 'history' %}">Past Analyses</a> #}
+            <a href="{% url 'history' %}">Past Analyses</a>
         </div>
         <p class="footer-credit">Built with Django · CSE 310</p>
     </footer>
@@ -65,8 +68,8 @@
             if (e.target.id === 'modal') closeModal();
         }
 
-        // if form had errors (POST returned), re-open the modal automatically
-        {% if form.errors %}
+        // if form had validation errors or the API failed, re-open the modal automatically
+        {% if form.errors or api_error %}
             openModal();
         {% endif %}
     </script>
